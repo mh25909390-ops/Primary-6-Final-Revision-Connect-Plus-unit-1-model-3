@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary 6 Connect Plus Final Revision — Unit 1 (Model 3) | El Husseiny English</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #7c3aed;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #fdf4ff 100%);
+      color: var(--text);
+      padding: 20px 14px 60px;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .header {
+      background: linear-gradient(120deg, #1d4ed8, #7c3aed, #0284c7);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
+      margin-bottom: 22px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 16px; }
+
+    .brand img {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      background: #fff;
+    }
+
+    .brand h1 { margin: 0 0 4px; font-size: 1.42rem; }
+    .brand p { margin: 0; font-size: 0.96rem; opacity: 0.95; }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 16px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .student-bar {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .student-bar label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .student-bar input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 1rem;
+    }
+
+    .section {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+      color: #1e3a8a;
+      border-bottom: 2px dashed #dbeafe;
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .marks-tag {
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .q-item {
+      padding: 14px 16px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: #fafcff;
+    }
+
+    .q-stem { font-weight: 700; margin-bottom: 10px; font-size: 1.02rem; }
+
+    .q-input, .para-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #94a3b8;
+      font-size: 1rem;
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .para-input {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .guide-box {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .word-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .feedback { margin-top: 8px; font-size: 0.93rem; font-weight: 700; display: none; }
+    .correct-box { border-color: var(--success) !important; background: #f0fdf4 !important; }
+    .wrong-box { border-color: var(--danger) !important; background: #fef2f2 !important; }
+    .feedback.ok { color: var(--success); display: block; }
+    .feedback.bad { color: var(--danger); display: block; }
+
+    .model-para {
+      display: none;
+      margin-top: 12px;
+      background: #f0fdf4;
+      border-left: 4px solid var(--success);
+      border-radius: 10px;
+      padding: 12px 14px;
+      line-height: 1.75;
+      font-size: 0.97rem;
+      color: #14532d;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-reset { background: #e2e8f0; color: #0f172a; }
+
+    .result-card {
+      display: none;
+      background: #fff;
+      border: 3px solid var(--primary);
+      border-radius: 22px;
+      padding: 24px;
+      margin-top: 24px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.15);
+    }
+
+    .score-big { font-size: 2.3rem; font-weight: 900; color: var(--primary); margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="mr-mohamed.png" alt="Mr. Mohamed Hussein" onerror="this.style.display='none'" />
+        <div>
+          <h1>Primary 6 — Connect Plus Final Revision (Unit 1 — Model 3)</h1>
+          <p>El Husseiny English — Mr. Mohamed Hussein</p>
+        </div>
+      </div>
+      <div class="badge">Total Score: 20 Marks<br />Auto-Grading</div>
+    </header>
+
+    <div class="student-bar">
+      <div>
+        <label for="studentName">Student Name / اسم الطالب</label>
+        <input id="studentName" type="text" placeholder="Enter your name" />
+      </div>
+      <div>
+        <label for="studentClass">Group / Class</label>
+        <input id="studentClass" type="text" placeholder="Primary 6" />
+      </div>
+    </div>
+
+    <!-- 1. Reorder -->
+    <section class="section">
+      <h2 class="section-title">
+        <span>1. Put the words in the correct order to make sentences: (1m each)</span>
+        <span class="marks-tag">12 Marks</span>
+      </h2>
+      <div id="reorderContainer"></div>
+    </section>
+
+    <!-- 2. Paragraph -->
+    <section class="section">
+      <h2 class="section-title">
+        <span>2. Write a paragraph of SEVENTY [70] words:</span>
+        <span class="marks-tag">8 Marks</span>
+      </h2>
+      <div class="guide-box">
+        Title: "A creative project competition"<br />
+        Guiding elements: material &nbsp;–&nbsp; decorate &nbsp;–&nbsp; design &nbsp;–&nbsp; special
+      </div>
+      <div class="q-item" id="box_para">
+        <textarea class="para-input" id="paraInput" placeholder="Write your paragraph here (about 70 words)..." oninput="updateWordCount()"></textarea>
+        <div class="word-meta">
+          <span id="wordCount">Words: 0 / 70</span>
+          <span>4 Marks for length (70 words) + 4 Marks for guiding words</span>
+        </div>
+        <div class="feedback" id="fb_para"></div>
+        <div class="model-para" id="modelPara">
+          <strong>Model Answer (Sample Paragraph):</strong><br />
+          Last week, our school held a creative project competition. I decided to make a beautiful vase out of clay. I chose the best material I could find to make it strong. First, I planned a wonderful design in my notebook. Then, I worked carefully to shape it. After it dried, I used special paint and bright colors to decorate it. Everyone loved my work, and I felt very proud and happy.
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn-submit" onclick="gradeQuiz()">Submit &amp; Check Answers</button>
+      <button type="button" class="btn-reset" onclick="resetQuiz()">Reset Quiz</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div id="resultTitle" style="font-size:1.25rem;font-weight:800;"></div>
+      <div class="score-big" id="scoreText"></div>
+      <div id="percentText" style="color:#475569;font-weight:700;"></div>
+    </div>
+  </div>
+
+  <script>
+    const reorderQuestions = [
+      { id: "r1", prompt: "1. Noha – Why – like – doesn't – pottery?", ans: "Why doesn't Noha like pottery?" },
+      { id: "r2", prompt: "2. did – learn about – How – Magdy – photography?", ans: "How did Magdy learn about photography?" },
+      { id: "r3", prompt: "3. worried – a concert – before – is – Ahmed – always.", ans: "Ahmed is always worried before a concert.", alt: ["Before a concert, Ahmed is always worried."] },
+      { id: "r4", prompt: "4. nervous – you – on – always – Are – stage?", ans: "Are you always nervous on stage?" },
+      { id: "r5", prompt: "5. the choir – He – for – make – will – costumes.", ans: "He will make costumes for the choir.", alt: ["For the choir, he will make costumes."] },
+      { id: "r6", prompt: "6. heard – Have – about – the – you – competition?", ans: "Have you heard about the competition?" },
+      { id: "r7", prompt: "7. creative – you – do – What – like – activities?", ans: "What creative activities do you like?" },
+      { id: "r8", prompt: "8. We – clothes – over – our – aprons – put on.", ans: "We put on aprons over our clothes.", alt: ["Over our clothes, we put on aprons."] },
+      { id: "r9", prompt: "9. strings – a musical – The cello – instrument – is – with.", ans: "The cello is a musical instrument with strings." },
+      { id: "r10", prompt: "10. a collage – use – you – to make – What – can?", ans: "What can you use to make a collage?" },
+      { id: "r11", prompt: "11. paint – vase – He – the – to – used – decorate.", ans: "He used paint to decorate the vase." },
+      { id: "r12", prompt: "12. are – lines – verse – How many – each – in – there?", ans: "How many lines are there in each verse?" }
+    ];
+
+    const container = document.getElementById("reorderContainer");
+    reorderQuestions.forEach((q) => {
+      const box = document.createElement("div");
+      box.className = "q-item";
+      box.id = "box_" + q.id;
+
+      const stem = document.createElement("div");
+      stem.className = "q-stem";
+      stem.textContent = q.prompt;
+      box.appendChild(stem);
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "q-input";
+      input.id = q.id;
+      input.placeholder = "Type the correct sentence...";
+      box.appendChild(input);
+
+      const fb = document.createElement("div");
+      fb.className = "feedback";
+      fb.id = "fb_" + q.id;
+      box.appendChild(fb);
+
+      container.appendChild(box);
+    });
+
+    const normalize = (str) =>
+      str
+        .toLowerCase()
+        .replace(/[?.!,"'’–-]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    function countWords(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).length;
+    }
+
+    function updateWordCount() {
+      const wc = countWords(document.getElementById("paraInput").value);
+      document.getElementById("wordCount").textContent = `Words: ${wc} / 70`;
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      const total = 20;
+
+      // 1. Reorder (12 marks)
+      reorderQuestions.forEach((q) => {
+        const userVal = normalize(document.getElementById(q.id).value);
+        const ok = [q.ans, ...(q.alt || [])].some((a) => userVal === normalize(a));
+        if (ok) score++;
+
+        const box = document.getElementById("box_" + q.id);
+        const fb = document.getElementById("fb_" + q.id);
+        box.classList.remove("correct-box", "wrong-box");
+        fb.classList.remove("ok", "bad");
+
+        if (ok) {
+          box.classList.add("correct-box");
+          fb.classList.add("ok");
+          fb.textContent = "Correct! (1/1)";
+        } else {
+          box.classList.add("wrong-box");
+          fb.classList.add("bad");
+          fb.textContent = "Model answer: " + q.ans;
+        }
+      });
+
+      // 2. Paragraph (8 marks: 4 for length + 4 for guiding words)
+      const paraText = document.getElementById("paraInput").value;
+      const paraLower = paraText.toLowerCase();
+      const wc = countWords(paraText);
+
+      const lengthScore = wc >= 60 ? 4 : wc >= 45 ? 3 : wc >= 30 ? 2 : wc >= 10 ? 1 : 0;
+      const guidingWords = ["material", "decorate", "design", "special"];
+      const usedWords = guidingWords.filter((w) => paraLower.includes(w));
+      const guideScore = usedWords.length;
+      const paraScore = lengthScore + guideScore;
+      score += paraScore;
+
+      const pBox = document.getElementById("box_para");
+      const pFb = document.getElementById("fb_para");
+      pBox.classList.remove("correct-box", "wrong-box");
+      pFb.classList.remove("ok", "bad");
+
+      if (paraScore >= 6) {
+        pBox.classList.add("correct-box");
+        pFb.classList.add("ok");
+      } else {
+        pBox.classList.add("wrong-box");
+        pFb.classList.add("bad");
+      }
+
+      const missing = guidingWords.filter((w) => !usedWords.includes(w));
+      pFb.textContent =
+        `Paragraph score: ${paraScore} / 8 (Length: ${wc} words -> ${lengthScore}/4 | Guiding words: ${guideScore}/4)` +
+        (missing.length ? ` — Missing: ${missing.join(", ")}` : " — All guiding words used!");
+      document.getElementById("modelPara").style.display = "block";
+
+      const name = document.getElementById("studentName").value.trim() || "Student";
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("resultTitle").textContent = `Result for ${name}`;
+      document.getElementById("scoreText").textContent = `${score} / ${total}`;
+      document.getElementById("percentText").textContent = `Score: ${pct}%`;
+      const card = document.getElementById("resultCard");
+      card.style.display = "block";
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll(".q-input, .para-input").forEach((i) => (i.value = ""));
+      document.getElementById("wordCount").textContent = "Words: 0 / 70";
+      document.querySelectorAll(".q-item").forEach((q) => q.classList.remove("correct-box", "wrong-box"));
+      document.querySelectorAll(".feedback").forEach((f) => {
+        f.className = "feedback";
+        f.textContent = "";
+      });
+      document.getElementById("modelPara").style.display = "none";
+      document.getElementById("resultCard").style.display = "none";
+    }
+  </script>
+</body>
+</html>
